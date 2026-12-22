@@ -1,0 +1,4 @@
+
+CVEs fixed in 3.2.53:
+  CVE-2013-4470: 5124ae99ac8a8f63d0fca9b75adaef40b20678ff ip6_output: do skb ufo init for peeked non ufo skb as well
+  CVE-2013-4511: 02c54b6cf2b7bd1089bef485d7a81bdf0c5999d8 uml: check length in exitcode_proc_write()

@@ -58,8 +58,9 @@ class LinuxKernelPipeline(VulnerableCodeBaseImporterPipelineV2):
     def extract_kernel_cve_fix_commits(self):
         self.log(f"Processing linux kernel fix commits.")
         base_path = Path(self.vcs_response.dest_dir) / "data"
+        self.cve_to_fixed_versions_and_commits = defaultdict(set)
 
-        for file_path in base_path.rglob("*.txt"):
+        for file_path in sorted(base_path.rglob("*.txt")):
             if "_CVEs.txt" in file_path.name:
                 continue
 
@@ -75,7 +76,7 @@ class LinuxKernelPipeline(VulnerableCodeBaseImporterPipelineV2):
             patches = []
             affected_packages = []
 
-            for fixed_version, commit_hash in fixed_versions_commits:
+            for fixed_version, commit_hash in sorted(fixed_versions_commits):
                 patch_url = f"https://github.com/torvalds/linux/commit/{commit_hash}"
                 if not commit_hash:
                     continue
@@ -111,7 +112,6 @@ class LinuxKernelPipeline(VulnerableCodeBaseImporterPipelineV2):
 
     def parse_commits_file(self, file_path):
         """Extract CVE-ID and commit hashes from a text file"""
-        self.cve_to_fixed_versions_and_commits = defaultdict(set)
         fixed_version = None
         with open(file_path, "r", encoding="utf-8") as f:
             for line in f:

@@ -24,6 +24,27 @@
             "patch_checksum": null
           }
         ]
+      },
+      {
+        "package": {
+          "type": "github",
+          "namespace": "torvalds",
+          "name": "linux",
+          "version": "",
+          "qualifiers": "",
+          "subpath": ""
+        },
+        "affected_version_range": null,
+        "fixed_version_range": "vers:generic/3.2.53",
+        "introduced_by_commit_patches": [],
+        "fixed_by_commit_patches": [
+          {
+            "vcs_url": "https://github.com/torvalds/linux",
+            "commit_hash": "02c54b6cf2b7bd1089bef485d7a81bdf0c5999d8",
+            "patch_text": null,
+            "patch_checksum": null
+          }
+        ]
       }
     ],
     "references": [],
@@ -475,6 +496,41 @@
           {
             "vcs_url": "https://github.com/torvalds/linux",
             "commit_hash": "dd272212175ad47ee84cf38e9d5f99502df2d930",
+            "patch_text": null,
+            "patch_checksum": null
+          }
+        ]
+      }
+    ],
+    "references": [],
+    "patches": [],
+    "severities": [],
+    "date_published": null,
+    "weaknesses": [],
+    "status": "PUBLISHED",
+    "url": "https://github.com/nluedtke/linux_kernel_cves"
+  },
+  {
+    "advisory_id": "CVE-2013-4470",
+    "aliases": [],
+    "summary": "",
+    "affected_packages": [
+      {
+        "package": {
+          "type": "github",
+          "namespace": "torvalds",
+          "name": "linux",
+          "version": "",
+          "qualifiers": "",
+          "subpath": ""
+        },
+        "affected_version_range": null,
+        "fixed_version_range": "vers:generic/3.2.53",
+        "introduced_by_commit_patches": [],
+        "fixed_by_commit_patches": [
+          {
+            "vcs_url": "https://github.com/torvalds/linux",
+            "commit_hash": "5124ae99ac8a8f63d0fca9b75adaef40b20678ff",
             "patch_text": null,
             "patch_checksum": null
           }
