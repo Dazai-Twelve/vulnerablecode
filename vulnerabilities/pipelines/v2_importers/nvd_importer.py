@@ -192,19 +192,29 @@ class CveItem:
         return max(summaries, key=len) if summaries else None
 
     @property
+    def cpes_by_configuration(self):
+        """
+        Return a list of lists of CPE strings, one for each configuration that has CPEs.
+        """
+        cpes_by_configuration = []
+        for configuration in get_item(self.cve_item, "cve", "configurations") or []:
+            cpes = [
+                cpe_data["criteria"]
+                for node in configuration.get("nodes") or []
+                for cpe_data in node.get("cpeMatch") or []
+                if cpe_data.get("criteria")
+            ]
+            if cpes:
+                cpes_by_configuration.append(cpes)
+        return cpes_by_configuration
+
+    @property
     def cpes(self):
         """
         Return a list of unique CPE strings for this CVE.
         """
         # FIXME: we completely ignore the configurations here
-        cpes = []
-        for nodes in get_item(self.cve_item, "cve", "configurations") or []:
-            for node in nodes.get("nodes") or []:
-                for cpe_data in node.get("cpeMatch") or []:
-                    cpe23_uri = cpe_data.get("criteria")
-                    if cpe23_uri and cpe23_uri not in cpes:
-                        cpes.append(cpe23_uri)
-        return cpes
+        return list(dict.fromkeys(cpe for cpes in self.cpes_by_configuration for cpe in cpes))
 
     @property
     def severities(self):
@@ -289,8 +299,14 @@ class CveItem:
     def is_related_to_hardware(self):
         """
         Return True if this CVE item is for hardware (as opposed to software).
+
+        This is the case only when every configuration includes a hardware CPE. A software CVE
+        can also list the appliances that embed this software, each as its own configuration.
         """
-        return any(is_related_to_hardware(cpe) for cpe in self.cpes)
+        cpes_by_configuration = self.cpes_by_configuration
+        return bool(cpes_by_configuration) and all(
+            any(is_related_to_hardware(cpe) for cpe in cpes) for cpes in cpes_by_configuration
+        )
 
     @property
     def weaknesses(self):

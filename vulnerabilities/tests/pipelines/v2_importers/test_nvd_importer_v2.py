@@ -76,6 +76,17 @@ def test_to_advisories_marks_rejected_cve(regen=REGEN):
     assert result == expected
 
 
+def test_to_advisories_imports_software_cve_that_also_lists_hardware():
+    test_data = load_test_data(file=TEST_DATA / "software_and_hardware_nvd.json")
+    result = [data.advisory_id for data in nvd_importer.to_advisories(test_data)]
+    assert result == ["CVE-2014-0160"]
+
+
+def test_to_advisories_skips_cve_with_only_hardware_configurations():
+    test_data = load_test_data(file=TEST_DATA / "hardware_only_nvd.json")
+    assert list(nvd_importer.to_advisories(test_data)) == []
+
+
 # TODO: use a JSON fixtures instead
 def get_test_cve_item():
     return {
